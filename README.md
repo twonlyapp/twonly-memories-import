@@ -1,7 +1,8 @@
 # twonly memories importer
 
 Import Snapchat photos and videos into twonly Memories, keeping their dates
-and locations.
+and locations. Photos and videos from your Snapchat chats (chat media) can be
+imported too.
 
 [Open the importer](https://import.twonly.eu).
 
@@ -16,6 +17,10 @@ and encrypted on your computer before upload. Only you can view them.
 - A twonly plan with Memories storage.
 - Your Snapchat export as ZIP files or an unpacked folder. The page explains
   how to request it.
+- Optional: a second Snapchat export with your chat media. The Memories
+  export does not include it; request it on Snapchat's website
+  (accounts.snapchat.com → My Data → Chat Media) and select the files of both
+  exports together. Chat media keep their date and time but have no location.
 - A computer with Brave, Chrome, another Chromium browser, or Firefox.
   Safari cannot create the required WebP images.
 

@@ -363,7 +363,11 @@ export async function collectSourceFiles(selection, { limits = LIMITS } = {}) {
   const add = (file) => {
     const existing = files.get(file.path);
     if (existing) {
-      if (existing.size !== file.size) problems.push({ path: file.path, reason: t('zipConflictingCopies') });
+      // Separate exports (Memories, chat media) each bring their own HTML
+      // pages at the same paths. They are never read, so a difference does
+      // not matter.
+      const page = /\.html?$/i.test(file.path);
+      if (existing.size !== file.size && !page) problems.push({ path: file.path, reason: t('zipConflictingCopies') });
       return;
     }
     if (++total > limits.maxEntries) throw new ZipError(t('zipTooManyFiles'));

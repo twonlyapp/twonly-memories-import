@@ -77,14 +77,15 @@ const MESSAGES = {
     landingTitle: 'Bring your memories to twonly',
     landingLead: 'Import the photos and videos you saved in another app into your twonly Memories, with their dates and locations.',
 
-    snapchatTagline: 'Photos and videos you saved to Memories, with their date and location.',
+    snapchatTagline: 'Photos and videos you saved to Memories, with their date and location, and the photos and videos from your chats.',
     snapchatHelpUrl: 'https://help.snapchat.com/hc/en-us/articles/7012305371156',
     snapchatSteps: [
       'In Snapchat, open your profile, then Settings (the gear icon) → Privacy Controls → My Data.',
       'Select "Export your Memories" and also choose to include your Memories and other media (the option that adds the files themselves). An export with download links only cannot be imported from a browser.',
       'Set the date range to "All time" and submit the request.',
-      'Snapchat sends an email when the export is ready (this can take a day). Download every ZIP part into one folder on this computer.',
-      'When every ZIP part has downloaded, choose "I have my export" below to select the files or the unpacked folder.',
+      'Optional: the Memories export does not contain the photos and videos from your chats (chat media). To import them too, request a second export on Snapchat’s website: sign in at accounts.snapchat.com, open My Data, select Chat Media, set the date range to "All time" and submit the request.',
+      'Snapchat sends an email when each export is ready (this can take a day). Download every ZIP part of every export into one folder on this computer.',
+      'When every ZIP part has downloaded, choose "I have my export" below and select the files of all exports together, or the unpacked folder.',
     ],
 
     exportTitle: 'Request your export',
@@ -101,7 +102,7 @@ const MESSAGES = {
     folderUnreadable: 'The folder could not be read. Select it again.',
     dropHere: 'Drop the ZIP files here',
     selectTitle: 'Select your export',
-    selectHint: 'Select all ZIP parts at once, or the folder you unpacked them into. Nothing leaves this computer until you connect your account and start the upload.',
+    selectHint: 'Select all ZIP parts at once, from the Memories export and the chat media export if you have one, or the folder you unpacked them into. Nothing leaves this computer until you connect your account and start the upload.',
     lastFolderBefore: 'Last time you used the folder ',
     lastFolderAfter: '.',
     continueFolder: 'Continue with this folder',
@@ -211,6 +212,8 @@ const MESSAGES = {
     noteOverlayVideos: (n) => `${n} video${plural(n, ' has', 's have')} a caption or sticker. Videos are imported without them.`,
     noteMissing: (n) => `${n} memor${plural(n, 'y is', 'ies are')} listed in memories_history.json but not in the selected files. Select every ZIP part of the export.`,
     noteNoHistory: 'memories_history.json is missing, so dates come from the file names and locations are not imported.',
+    noteChatMedia: (n) => `${n} photo${plural(n, ' or video', 's and videos')} from your chats ${plural(n, 'is', 'are')} imported as memories, with ${plural(n, 'its', 'their')} date and time but without a location.`,
+    noteOnlyChatMedia: 'This selection only has chat media. To import your Memories too, also select the files of your Memories export.',
 
     // zip.js
     zipReadOutside: 'read outside the archive',
@@ -332,14 +335,15 @@ const MESSAGES = {
     landingTitle: 'Bring deine Memories zu twonly',
     landingLead: 'Importiere die Fotos und Videos, die du in einer anderen App gespeichert hast, in deine twonly Memories – mit Datum und Ort.',
 
-    snapchatTagline: 'Fotos und Videos, die du in Memories gespeichert hast, mit Datum und Ort.',
+    snapchatTagline: 'Fotos und Videos, die du in Memories gespeichert hast, mit Datum und Ort, und die Fotos und Videos aus deinen Chats.',
     snapchatHelpUrl: 'https://help.snapchat.com/hc/de/articles/7012305371156-Wie-lade-ich-meine-Daten-aus-Snapchat-herunter',
     snapchatSteps: [
       'Öffne in Snapchat dein Profil, dann Einstellungen (das Zahnrad) → Datenschutzeinstellungen → Meine Daten.',
       'Wähle „Exportiere deine Memories“ und lass auch deine Memories und anderen Medien einschließen (die Option, die die Dateien selbst hinzufügt). Ein Export, der nur Download-Links enthält, lässt sich nicht im Browser importieren.',
       'Stelle den Zeitraum auf „Gesamter Zeitraum“ und sende die Anfrage ab.',
-      'Snapchat schickt dir eine E-Mail, sobald der Export fertig ist (das kann einen Tag dauern). Lade alle ZIP-Teile in einen Ordner auf diesem Computer herunter.',
-      'Wenn alle ZIP-Teile heruntergeladen sind, wähle unten „Ich habe meinen Export“, um die Dateien oder den entpackten Ordner auszuwählen.',
+      'Optional: Der Memories-Export enthält nicht die Fotos und Videos aus deinen Chats (Chat-Medien). Wenn du sie auch importieren willst, fordere auf der Snapchat-Webseite einen zweiten Export an: Melde dich auf accounts.snapchat.com an, öffne „Meine Daten“, wähle „Chat-Medien“, stelle den Zeitraum auf „Gesamter Zeitraum“ und sende die Anfrage ab.',
+      'Snapchat schickt dir eine E-Mail, sobald ein Export fertig ist (das kann einen Tag dauern). Lade alle ZIP-Teile aller Exporte in einen Ordner auf diesem Computer herunter.',
+      'Wenn alle ZIP-Teile heruntergeladen sind, wähle unten „Ich habe meinen Export“ und wähle die Dateien aller Exporte zusammen oder den entpackten Ordner aus.',
     ],
 
     exportTitle: 'Export anfordern',
@@ -356,7 +360,7 @@ const MESSAGES = {
     folderUnreadable: 'Der Ordner konnte nicht gelesen werden. Wähle ihn erneut aus.',
     dropHere: 'ZIP-Dateien hierher ziehen',
     selectTitle: 'Export auswählen',
-    selectHint: 'Wähle alle ZIP-Teile auf einmal oder den Ordner, in den du sie entpackt hast. Nichts verlässt diesen Computer, bevor du dein Konto verbindest und den Upload startest.',
+    selectHint: 'Wähle alle ZIP-Teile auf einmal, aus dem Memories-Export und, falls vorhanden, aus dem Chat-Medien-Export, oder den Ordner, in den du sie entpackt hast. Nichts verlässt diesen Computer, bevor du dein Konto verbindest und den Upload startest.',
     lastFolderBefore: 'Zuletzt hast du den Ordner ',
     lastFolderAfter: ' verwendet.',
     continueFolder: 'Mit diesem Ordner weitermachen',
@@ -465,6 +469,8 @@ const MESSAGES = {
     noteOverlayVideos: (n) => `${n} ${plural(n, 'Video hat', 'Videos haben')} eine Beschriftung oder einen Sticker. Videos werden ohne diese importiert.`,
     noteMissing: (n) => `${n} ${plural(n, 'Memory steht', 'Memories stehen')} in memories_history.json, aber nicht in den ausgewählten Dateien. Wähle alle ZIP-Teile des Exports aus.`,
     noteNoHistory: 'memories_history.json fehlt, daher stammt das Datum aus den Dateinamen und Orte werden nicht importiert.',
+    noteChatMedia: (n) => `${n} ${plural(n, 'Foto oder Video', 'Fotos und Videos')} aus deinen Chats ${plural(n, 'wird', 'werden')} als Memories importiert, mit Datum und Uhrzeit, aber ohne Ort.`,
+    noteOnlyChatMedia: 'Diese Auswahl enthält nur Chat-Medien. Wenn du auch deine Memories importieren willst, wähle zusätzlich die Dateien deines Memories-Exports aus.',
 
     zipReadOutside: 'Lesen außerhalb des Archivs',
     zipOutOfRange: (what) => `${what} liegt außerhalb des gültigen Bereichs`,
